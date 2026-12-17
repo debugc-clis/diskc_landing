@@ -1084,6 +1084,8 @@ docker data root: /var/lib/docker
             <div class="example-copy">
               <h3><code>diskc doc [path] [--json]</code></h3>
               <p>Run a quick doctor check before a deeper scan. It displays diskc's built-in defaults and reports mount, capacity, inode, and process-inspection findings without walking files.</p>
+              <p>If mount discovery fails, <code>doc</code> skips the target’s filesystem usage query because the path could be on a stale remote mount. Text and JSON include <code>mount inventory</code> and <code>filesystem access</code> warnings with the discovery error and verification advice. Capacity and inode usage remain unmeasured: JSON omits <code>mount</code> and <code>filesystem</code>, and neither format includes capacity or inode findings. Build information, defaults, and the independent process-inspection check remain available; warning findings still produce a successful report exit status.</p>
+              <p>Verify mount inventory access and topology in the affected service’s mount namespace, and confirm the target is responsive before retrying <code>diskc doc</code>. Known remote mounts also skip the usage query. Successful discovery does not guarantee responsiveness; explicit paths can still block if inventory succeeds.</p>
               <div class="example-tags"><span>Configuration</span><span>Health checks</span><span>No scan</span></div>
             </div>
             <div class="terminal">
